@@ -1,4 +1,7 @@
+"use client";
+import { useRouter } from "next/navigation";
 export default function Hero() {
+    const router = useRouter();
   return (
     <section className="min-h-screen bg-gradient-to-b from-yellow-50 to-white flex items-center">
       <div className="max-w-7xl mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
@@ -29,11 +32,14 @@ export default function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
-            <button className="bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-4 rounded-xl font-semibold shadow-lg">
+            
+            <button  className="bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-4 rounded-xl font-semibold shadow-lg"  onClick={() => router.push("/join-waitlist")}>
               Join Waitlist
             </button>
 
-            <button className="border-2 border-yellow-500 text-yellow-600 px-8 py-4 rounded-xl font-semibold">
+            <button 
+            onClick={() => router.push("/about")}
+            className="border-2 border-yellow-500 text-yellow-600 px-8 py-4 rounded-xl font-semibold">
               About Community
             </button>
           </div>
